@@ -113,7 +113,7 @@
       <div class="cart-item" data-key="${escapeHtml(item.key)}">
         <div class="cart-item-info">
           <p class="cart-item-name">${escapeHtml(item.name)}</p>
-          <p class="cart-item-variant">${escapeHtml(item.variant)}${item.color ? ' · ' + escapeHtml(item.color) : ''} · Size ${escapeHtml(item.size)}</p>
+          <p class="cart-item-variant">${escapeHtml(item.variant)}${item.color ? ' · ' + escapeHtml(item.color) : ''}${item.size ? ' · Size ' + escapeHtml(item.size) : ''}</p>
         </div>
         <div class="cart-item-qty">
           <button class="qty-btn qty-minus" aria-label="Decrease quantity">&minus;</button>
@@ -134,7 +134,7 @@
   function buildWhatsAppMessage() {
     let msg = 'Hi STREET21SG, I would like to order:\n\n';
     cart.forEach((item, i) => {
-      msg += `${i + 1}. ${item.name} (${item.variant}${item.color ? ', ' + item.color : ''}) - Size ${item.size} x${item.qty}\n`;
+      msg += `${i + 1}. ${item.name} (${item.variant}${item.color ? ', ' + item.color : ''}) ${item.size ? '- Size ' + item.size + ' ' : ''}x${item.qty}\n`;
     });
     msg += '\nPlease confirm price and availability. Thank you!';
     return msg;

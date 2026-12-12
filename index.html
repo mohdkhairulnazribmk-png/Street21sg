@@ -125,6 +125,41 @@
         </div>
         <button class="size-chart-btn" data-chart="assets/sizecharts/lion-city.jpg" data-title="Lion City 2026">Size Chart</button>
       </div>
+      <div class="product-card" data-name="Move With Faith" data-variant="Oversized Tee · Black Only">
+        <img src="assets/product-move-with-faith.jpg" alt="Move With Faith — Oversized Tee">
+        <p class="product-name">Move With Faith</p>
+        <p class="product-meta">Oversized Tee · Black Only</p>
+        <div class="product-actions">
+          <select class="size-select">
+            <option value="">Size</option>
+            <option>XS</option><option>S</option><option>M</option><option>L</option>
+            <option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option>
+          </select>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-name="Trust Your Journey" data-variant="Oversized Tee · Black Only">
+        <img src="assets/product-trust-your-journey.jpg" alt="Trust Your Journey — Oversized Tee">
+        <p class="product-name">Trust Your Journey</p>
+        <p class="product-meta">Oversized Tee · Black Only</p>
+        <div class="product-actions">
+          <select class="size-select">
+            <option value="">Size</option>
+            <option>XS</option><option>S</option><option>M</option><option>L</option>
+            <option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option>
+          </select>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-name="ST21 Snapback Cap" data-variant="Snapback · Black Only">
+        <img src="assets/product-cap.jpg" alt="ST21 Snapback Cap — front">
+        <p class="product-name">ST21 Snapback Cap</p>
+        <p class="product-meta">Snapback · Black Only</p>
+        <div class="product-actions">
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <button class="flip-btn" data-front="assets/product-cap.jpg" data-back="assets/product-cap-back.jpg">View Back</button>
+      </div>
     </div>
 
     <h3 class="series-label">2025 SERIES</h3>
@@ -345,6 +380,17 @@
   overlay.addEventListener('click', close);
   closeBtn.addEventListener('click', close);
 })();
+</script>
+<script>
+document.querySelectorAll('.flip-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const img = btn.closest('.product-card').querySelector('img');
+    const showBack = btn.textContent === 'View Back';
+    img.src = showBack ? btn.dataset.back : btn.dataset.front;
+    img.alt = 'ST21 Snapback Cap — ' + (showBack ? 'back' : 'front');
+    btn.textContent = showBack ? 'View Front' : 'View Back';
+  });
+});
 </script>
 <script src="cart.js"></script>
 </body>

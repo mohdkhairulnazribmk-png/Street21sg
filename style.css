@@ -304,7 +304,7 @@ h2 {
   margin-top: 4px;
 }
 
-.size-chart-btn {
+.size-chart-btn, .flip-btn {
   display: block;
   width: 100%;
   margin-top: 10px;
@@ -320,7 +320,7 @@ h2 {
   transition: border-color 0.2s, color 0.2s;
 }
 
-.size-chart-btn:hover {
+.size-chart-btn:hover, .flip-btn:hover {
   border-color: var(--accent);
   color: var(--fg);
 }
@@ -747,3 +747,5 @@ h2 {
 }
 
 .cart-clear-btn:hover { color: var(--fg); border-color: var(--fg); }
+
+.product-actions .add-to-cart-btn:only-child { flex: 1; }
